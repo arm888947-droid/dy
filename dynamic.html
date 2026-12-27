@@ -1,0 +1,39 @@
+<html>
+<body>
+<h2>To-Do List</h2>
+<input id="task" placeholder="Enter Task">
+<button onclick="add()">Add</button>
+<ul id="list"></ul>
+
+<script>
+let tasks=JSON.parse(localStorage.getItem("tasks"))||[];
+
+function show() {
+list.innerHTML="";
+tasks.forEach((t,i)=>{
+list.innerHTML+=`<li>${t}
+<button onclick="del(${i})">Delete</button></li>`;
+});
+}
+
+function add() {
+let t=task.value;
+if(t=="") return;
+tasks.push(t);
+save();
+task.value="";
+}
+
+function del(i) {
+tasks.splice(i,1);
+save();
+}
+
+function save() {
+localStorage.setItem("tasks",JSON.stringify(tasks));
+show();
+}
+show();
+</script>
+</body>
+</html>
